@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dice Roller</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: antiquewhite;
+            text-align: center;
+        }
+
+        .card {
+            width: 320px;
+            margin: 60px;
+            padding: 25px;
+            border-radius: 16px;
+            background-color: white;
+            border: solid;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background-color:whitesmoke;
+            cursor: pointer;
+        }
+    </style>
+    <body>
+        
+        <div class="card">
+
+    <h1>Dice Roller</h1>
+
+    <img src="dice.png"  width="200" height="200" id="dice" />
+
+    <button onclick="roll()">Roll the Dice</button>
+    </div>
+
+    <script>
+        const min = 1;
+        const max = 6;
+
+        function roll() {
+          const diceElement = document.getElementById("dice"); 
+          const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+          diceElement.src = '${randomNumber}.jpg';
+    
+          switch (randomNumber){
+            case 1:
+                diceElement.src= "1.png";
+                break;
+            case 2:
+                diceElement.src = "2.png"
+                break;
+            case 3:
+                diceElement.src = "3.png";
+                break;
+            case 4:
+                diceElement.src = "4.png";
+                break;
+            case 5:
+                diceElement.src = "5.png";
+                break;
+            case 6:
+                diceElement.src = "6.png";
+                break;
+          }
+        }
+
+
+    </script>
+</body>
+</html>
